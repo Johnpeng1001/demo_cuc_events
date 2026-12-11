@@ -98,7 +98,7 @@ def signup(activity_id):
                                 "college": college})
                 save_json(SIGNUP_FILE, signups)
                 flash("报名成功！我们会在活动前短信通知你。", "success")
-        return redirect(url_for("detail", activity_id=activity_id))
+        return redirect(activity.get("url") or url_for("detail", activity_id=activity_id))
 
     # GET：显示报名表单
     return render_template("activity.html", activity=activity, members=[])
@@ -109,6 +109,18 @@ def signup(activity_id):
 def api_events():
     activities = load_json(ACT_FILE, [])
     return {"code": 0, "count": len(activities), "events": activities}
+
+
+# ---------- 路由5：校园科技节（自定义URL /shuke2，页面仿照活动详情） ----------
+@app.route("/shuke2")
+def shuke2():
+    activities = load_json(ACT_FILE, [])
+    activity = next((a for a in activities if a.get("url") == "/shuke2"), None)
+    if activity is None:  # data/activities.json 里没有这条 -> 404
+        return render_template("404.html"), 404
+    signups = load_json(SIGNUP_FILE, [])
+    members = [s["name"] for s in signups if s["activity_id"] == activity["id"]]
+    return render_template("activity.html", activity=activity, members=members)
 
 
 # ---------- 自定义404页面 ----------
