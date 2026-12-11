@@ -1,8 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card" style="text-align:center; padding:60px;">
-    <h1 style="color:#c62828;">404</h1>
-    <p>哎呀，你访问的活动不存在或已被删除。</p>
-    <a class="btn" href="{{ url_for('index') }}">返回活动列表</a>
+<div class="card" style="text-align:center; padding:56px 32px;">
+    <div style="font-size:56px; line-height:1;">🍃</div>
+    <h1 style="margin:12px 0 10px; color:#028090; font-size:26px;">这里好像什么都没有</h1>
+    <p style="color:#555; line-height:1.9; max-width:540px; margin:0 auto 10px;">
+        你要找的活动可能已经结束报名，或者被临时调整了；<br>
+        也可能是链接里的编号不小心写错啦。不用着急，换个入口接着逛就好。
+    </p>
+    <p style="color:#aaa; font-size:13px; margin:0 0 26px;">（错误代码 404 · 页面未找到）</p>
+    <p>
+        <a class="btn" href="{{ url_for('index') }}">回到活动列表</a>
+        <a class="btn" href="{{ url_for('shuke2') }}"
+           style="background:#e8f0f0; color:#028090;">看看数科2班</a>
+    </p>
 </div>
 {% endblock %}
